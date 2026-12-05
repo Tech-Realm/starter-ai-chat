@@ -1,0 +1,29 @@
+version: 1
+protected:
+  - paths: ["server.js"]
+    level: maintainer-review
+    why: The /api/chat event stream (meta, delta, error, done) is the contract the UI depends on.
+  - paths: ["public/fonts/**"]
+    level: maintainer-review
+    why: Self-hosted OFL fonts; keep LICENSE.txt with them.
+forbidden:
+  - name: no-hardcoded-keys
+    regex: "(sk-|sk_live_|sk-proj-)[A-Za-z0-9_-]{16,}"
+    level: failure
+    why: Keys come from the environment only.
+  - name: new-dependency
+    pattern: new dependency
+    level: needs-approval
+    why: This template has zero dependencies on purpose.
+  - name: no-innerhtml
+    regex: "innerHTML\\s*="
+    files: ["public/**"]
+    level: warning
+    why: Model text is rendered as text nodes only.
+required_checks:
+  - name: smoke
+    run: "node test/smoke.mjs"
+limits: {max_files_changed: 30, max_lines: 1500}
+agents:
+  must_read: [make-it-look-great]
+  ask_before: [adding a dependency, changing the event stream format]

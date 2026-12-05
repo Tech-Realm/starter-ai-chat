@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+data/*.db
+.lp-mock/
+.env.lp
+lp-run.sh
+lp-mock.sh
+LOGICPACKS.md
+# logicpacks:start
+.logicpacks/private/
+.logicpacks/.state/
+# logicpacks:end
+data/

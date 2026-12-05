@@ -1,0 +1,22 @@
+{
+  "chats": [
+    {
+      "id": "c_demo_readme",
+      "title": "Write a short README intro",
+      "updated": 1764892800000,
+      "messages": [
+        {"role": "user", "content": "Write a two-line intro for a README of a habit tracker app."},
+        {"role": "assistant", "content": "Streak keeps your daily habits in one calm list.\n\nTick a habit, watch the streak grow, and it all stays on your device. No sign-up, works offline."}
+      ]
+    },
+    {
+      "id": "c_demo_debounce",
+      "title": "Debounce in JavaScript",
+      "updated": 1764889200000,
+      "messages": [
+        {"role": "user", "content": "Show me a tiny debounce function in JavaScript."},
+        {"role": "assistant", "content": "Here is a small one:\n\n```js\nfunction debounce(fn, wait = 200) {\n  let t;\n  return (...args) => {\n    clearTimeout(t);\n    t = setTimeout(() => fn(...args), wait);\n  };\n}\n```\n\nCall the returned function as often as you like; `fn` runs once, `wait` ms after the last call."}
+      ]
+    }
+  ]
+}

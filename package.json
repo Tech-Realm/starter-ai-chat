@@ -1,0 +1,14 @@
+{
+  "name": "starter-ai-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI chat app that streams replies; runs on a built-in mock with no keys.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node test/smoke.mjs"
+  }
+}

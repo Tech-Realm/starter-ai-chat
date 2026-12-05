@@ -1,0 +1,105 @@
+/* NovaMotion visual language: tokens, fonts and a few shared pieces.
+   Near-black surfaces, one warm accent, Fraunces for headlines, Geist for UI. */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/fraunces-opsz.woff2') format('woff2-variations'), url('fonts/fraunces-opsz.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/geist.woff2') format('woff2-variations'), url('fonts/geist.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/geist-mono.woff2') format('woff2-variations'), url('fonts/geist-mono.woff2') format('woff2');
+}
+
+:root {
+  --bg: #121212;
+  --panel: #1b1b1b;
+  --line: #2c2c2c;
+  --ink: #ececea;
+  --muted: #a3a3a1;
+  --accent: #efb548;
+  --accent-ink: #121212;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --display: 'Fraunces', ui-serif, Georgia, serif;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); font-variation-settings: 'opsz' 144; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-variation-settings: 'opsz' 96; }
+h3 { font-size: 1.25rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.mono, code, kbd { font-family: var(--mono); font-size: 0.9em; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.accent { color: var(--accent); }
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  font: 500 15px/1 var(--sans); text-decoration: none; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  transition: border-color .2s var(--ease), transform .2s var(--ease), background .2s var(--ease);
+}
+.btn:hover { border-color: #4a4a48; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { background: #f4c46a; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid var(--line); color: var(--muted); background: #161616;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.mock { color: var(--accent); border-color: #5a4520; }
+.badge.live { color: #7bd88f; border-color: #2f5236; }
+
+input, textarea, select {
+  width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px;
+  background: #151515; color: var(--ink); border: 1px solid var(--line); font: 15px/1.4 var(--sans);
+}
+input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+
+/* Entrance: content rises once, quickly, then stays still. */
+.rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--ease) forwards; }
+.rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; } .rise.d4 { animation-delay: .32s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}

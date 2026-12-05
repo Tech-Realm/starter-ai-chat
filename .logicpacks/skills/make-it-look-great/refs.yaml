@@ -1,0 +1,56 @@
+version: 1
+kind: project
+code:
+  - id: tokens
+    path: public/nova.css
+    symbol: bg
+    lines: [26, 38]
+    sha256: 466e8f43e0dd220168d4e52be6974b8d2e6fd254f63c4f79405df516dd01b614
+    role: config
+  - id: stream-renderer
+    path: public/app.js
+    symbol: renderMarkdown
+    lines: [33, 55]
+    sha256: 03c5ef08a7ae3130cf38f7c43c77c7dd37094300ccaca8495e346319edce579b
+    role: renders
+  - id: send-and-stream
+    path: public/app.js
+    symbol: "async function send"
+    lines: [116, 172]
+    sha256: ed49c0f24b943004168b9f7b6bc9cbbea4a904cdd7823d9da8e44cb712f5d67b
+    role: fetches
+  - id: composer-keys
+    path: public/app.js
+    symbol: autosize
+    lines: [179, 190]
+    sha256: a863ea7c2a44766868d8a90899cd70b9d246af966e17912a813b6e7c25b0f7d0
+    role: handler
+  - id: dot-field
+    path: public/dotfield.js
+    symbol: mountDotField
+    lines: [11, 81]
+    sha256: 524cb3cf5d259b3db61b30045aff8673dd1ac92a3aa2108987f2c906294619b8
+    role: renders
+  - id: chat-stream-route
+    path: server.js
+    symbol: handleChat
+    lines: [142, 180]
+    sha256: 024404ae4c8dbda1ee0c3e550032d9bb47d1c7df9536ea4c8e94b9f2f2099a99
+    role: route
+screens:
+  - route: /
+    file: public/index.html
+    line: 1
+flows:
+  - name: streamed reply on the mock
+    steps: ["open /", "click a suggested prompt", "watch the reply stream with the amber caret", "refresh: the chat is still there"]
+    demo:
+      start: "npm run dev"
+      url: "http://127.0.0.1:3000/#chat=c_demo_debounce"
+      seed: ".logicpacks/demo/openai.json#c_demo_debounce"
+      action: "send 'Show a code example of a sum function'"
+      expect: "a streamed reply with a Geist Mono code block; badge says mock mode"
+services: [openai]
+verify:
+  - "node test/smoke.mjs"
+  - "curl -s http://127.0.0.1:3000/api/health"
