@@ -1,14 +1,16 @@
 {
   "name": "starter-ai-chat",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "AI chat app that streams replies; runs on a built-in mock with no keys.",
-  "type": "module",
+  "description": "A complete AI chat app: React + Vite frontend, FastAPI + SQLite backend, three model engines. The demo runs on a scripted assistant and costs nothing.",
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=20" },
   "scripts": {
-    "dev": "node --watch server.js",
-    "start": "node server.js",
-    "test": "node test/smoke.mjs"
+    "dev": "./dev.sh",
+    "setup": "./dev.sh --setup",
+    "build": "npm --prefix frontend run build",
+    "test": "./dev.sh --setup && npm run test:api && npm run test:markdown && npm run build",
+    "test:api": "cd backend && .venv/bin/python -m pytest -q tests",
+    "test:markdown": "npm --prefix frontend test"
   }
 }

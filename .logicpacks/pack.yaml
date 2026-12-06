@@ -1,16 +1,16 @@
 protocol: "1.1"
 kind: repo
 name: starter-ai-chat
-summary: Streaming AI chat app with zero dependencies. Runs on a built-in mock with no key; OPENAI_API_KEY (and OPENAI_BASE_URL) switch it to a real OpenAI-compatible provider.
+summary: A complete AI chat app (React + Vite, FastAPI + SQLite) with accounts, streaming, share links, usage limits and three engines. Runs with one command and no keys on a scripted demo assistant; an on-device model and an OpenAI-compatible key are optional.
 repo:
   url: "https://github.com/Tech-Realm/starter-ai-chat"
   default_branch: main
 run:
-  setup: npm install
-  start: "PORT=${PORT} node server.js"
-  port: 3000
+  setup: "./dev.sh --setup"
+  start: "PORT=${PORT} ./dev.sh --serve"
+  port: 8080
   health_url: "http://127.0.0.1:${PORT}/api/health"
-  health_timeout: 20
+  health_timeout: 180
 services:
   - name: openai
     provider: openai
@@ -18,6 +18,5 @@ services:
     hosts: [api.openai.com]
     base_url_env: OPENAI_BASE_URL
     modes: [real, mock]
-demo: demo/
 rules: rules.yaml
 private_part: false

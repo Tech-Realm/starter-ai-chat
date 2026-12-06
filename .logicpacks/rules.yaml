@@ -1,29 +1,35 @@
 version: 1
 protected:
-  - paths: ["server.js"]
+  - paths: ["backend/main.py", "backend/engines.py"]
     level: maintainer-review
-    why: The /api/chat event stream (meta, delta, error, done) is the contract the UI depends on.
-  - paths: ["public/fonts/**"]
+    why: The /chat event stream (meta, title, delta, done, error) is the contract the UI depends on, and the demo-mode guards (no key proxying, owner-only share pages, rate limits) live here.
+  - paths: ["frontend/src/markdown.js"]
+    level: maintainer-review
+    why: The only path from model text to the page. It must never emit raw HTML or unsafe links.
+  - paths: ["frontend/vite.config.js"]
+    level: maintainer-review
+    why: Generates the Content-Security-Policy; the host list must stay exact.
+  - paths: ["frontend/public/fonts/**"]
     level: maintainer-review
     why: Self-hosted OFL fonts; keep LICENSE.txt with them.
 forbidden:
   - name: no-hardcoded-keys
     regex: "(sk-|sk_live_|sk-proj-)[A-Za-z0-9_-]{16,}"
     level: failure
-    why: Keys come from the environment only.
+    why: Keys come from the environment or the user's own browser only.
+  - name: no-raw-html
+    regex: "dangerouslySetInnerHTML|innerHTML\\s*="
+    files: ["frontend/src/**"]
+    level: failure
+    why: Model text is rendered through markdown.js as React elements only.
   - name: new-dependency
     pattern: new dependency
     level: needs-approval
-    why: This template has zero dependencies on purpose.
-  - name: no-innerhtml
-    regex: "innerHTML\\s*="
-    files: ["public/**"]
-    level: warning
-    why: Model text is rendered as text nodes only.
+    why: The backend stays at fastapi + uvicorn; the frontend at react and the lazily loaded on-device library.
 required_checks:
-  - name: smoke
-    run: "node test/smoke.mjs"
+  - name: tests
+    run: "npm test"
 limits: {max_files_changed: 30, max_lines: 1500}
 agents:
   must_read: [make-it-look-great]
-  ask_before: [adding a dependency, changing the event stream format]
+  ask_before: [adding a dependency, changing the event stream format, loosening the Content-Security-Policy, changing demo-mode rules]

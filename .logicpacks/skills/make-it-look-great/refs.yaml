@@ -1,0 +1,115 @@
+version: 1
+kind: project
+code:
+  - id: tokens
+    path: frontend/src/styles.css
+    lines: [7, 25]
+    sha256: 38d9f901447be41e392b6eadc3663c4ff283b1d62acaafed5da1777c3e6dcd3f
+    role: config
+  - id: message
+    path: frontend/src/components/Thread.jsx
+    lines: [27, 67]
+    sha256: e3a4c57b8f68c13614d4dec4dc50387e922de63d13091514eca93a9e647f49ae
+    role: renders
+  - id: code-block
+    path: frontend/src/components/Thread.jsx
+    lines: [6, 22]
+    sha256: fccea1a8d31fe0aca3229b7fbd24aaacd60548690811c3d641dc667de0f223b1
+    role: renders
+  - id: empty-state
+    path: frontend/src/components/Thread.jsx
+    lines: [78, 102]
+    sha256: f628ef8b8afaf193a3b0758fd321c6c9d30dfe33723147b1c4590f2365dd2093
+    role: renders
+  - id: render-markdown
+    path: frontend/src/markdown.js
+    lines: [205, 207]
+    sha256: a1a49e002db83d701674617aaee289d353a03dbb9b9a370372af91322f76c1a4
+    role: renders
+  - id: safe-url
+    path: frontend/src/markdown.js
+    symbol: safeUrl
+    lines: [11, 15]
+    sha256: 0b9ebd45c59386e883a4c2058106d1dca09f16d79ae0b1a8645788dbed6dd2ed
+    role: handler
+  - id: sidebar
+    path: frontend/src/components/ChatApp.jsx
+    lines: [12, 83]
+    sha256: b72e78dee73eb8f1d1e6c4e64c93e198bdd1870b57ae02ef09cfd03ea1285bd0
+    role: renders
+  - id: title-bar
+    path: frontend/src/components/ChatApp.jsx
+    lines: [85, 185]
+    sha256: 35a635939869bc8e66171f739ca092871acce0e3a1f727013d0efd56d4c45646
+    role: renders
+  - id: composer-submit
+    path: frontend/src/components/Composer.jsx
+    symbol: submit
+    lines: [29, 34]
+    sha256: ba83ba699d31c44d913465219a0b56582e7f2e5c28842cebc93a7b321e1cae6b
+    role: handler
+  - id: engine-picker
+    path: frontend/src/components/EnginePicker.jsx
+    lines: [71, 117]
+    sha256: c610ef379cd02c0252b113df136b58b14aa9379728f2fa76ab5074b70ed13794
+    role: renders
+  - id: ondevice-panel
+    path: frontend/src/components/EnginePicker.jsx
+    lines: [12, 69]
+    sha256: 03e360e88add4148fe0c87308a5dcea533b853ad388a7d051dd4d16ca83a4e53
+    role: renders
+  - id: ondevice-turn
+    path: frontend/src/engines/ondevice.js
+    lines: [124, 154]
+    sha256: f8945bee9e6cf924f98860853962bfb6f78a1546812ee9ad78d75a95fd3313a3
+    role: fetches
+  - id: sse-reader
+    path: frontend/src/api.js
+    lines: [54, 77]
+    sha256: ee840a3db446dc60e66b6970027505077fb3403197dc86edc2d5a1dd66e78ec1
+    role: fetches
+  - id: csp
+    path: frontend/vite.config.js
+    symbol: buildCsp
+    lines: [8, 24]
+    sha256: 1ae0ca355b3c0b9a223fe6ce87d398681852ef1d72da53eaa62790e0460633de
+    role: config
+  - id: chat-route
+    path: backend/main.py
+    symbol: chat
+    lines: [597, 647]
+    sha256: 0ffa455390a1ef35bd4d3c8ade886472c99a9b11ac41d0e452d240a28c07ff97
+    role: route
+  - id: mock-reply
+    path: backend/engines.py
+    symbol: mock_reply
+    lines: [159, 193]
+    sha256: c12e16baa5a2b9e33873623567d92b4a00f1c1b95bdd15fb0b5401099df4b9de
+    role: handler
+screens:
+  - route: "#/"
+    file: frontend/src/components/ChatApp.jsx
+    line: 1
+  - route: "#/login"
+    file: frontend/src/components/Auth.jsx
+    line: 1
+  - route: "#/s/:id"
+    file: frontend/src/components/SharePage.jsx
+    line: 1
+  - route: "#/admin"
+    file: frontend/src/components/Admin.jsx
+    line: 1
+flows:
+  - name: a streamed reply from the scripted demo assistant
+    steps: ["open /", "sign up with a made-up email", "click the starter 'Show me what you can render'", "watch the reply stream on the green margin rule", "press Stop or let it finish, then Regenerate"]
+    demo:
+      start: "./dev.sh"
+      url: "http://127.0.0.1:5340/"
+      action: "send 'Write a debounce function'"
+      expect: "a typeset reply labelled 'Demo assistant, scripted' with a highlighted code block and a working Copy button"
+  - name: choose an engine
+    steps: ["click the engine pill in the composer", "select On-device model", "read the download size on the button before starting", "Your own key is off in demo mode"]
+services: [openai]
+verify:
+  - "npm test"
+  - "curl -s http://127.0.0.1:8340/api/health"
