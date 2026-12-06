@@ -242,7 +242,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .align-center { text-align: center; }
 
 /* ---------------------------------------------------------------- composer */
-.composer-wrap { width: min(100%, 780px); margin: 0 auto; padding: 4px 28px calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+.composer-wrap { width: min(100%, 780px); margin: 0 auto; padding: 4px 28px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .composer { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 6px 6px 6px 8px; transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease); }
 .composer:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .composer.is-over { border-color: var(--danger); }
