@@ -6,7 +6,7 @@ A complete AI chat app you can run, read and make your own: accounts, streaming 
 share links, usage limits and three model engines behind one interface. The public demo answers with a scripted
 assistant, so it costs nothing to host. The sample product is called "Margin"; the name and all copy are placeholders.
 
-Live demo: <DEMO_URL>
+Live demo: https://chat.demo.logicpacks.io/
 
 ![The chat thread on desktop](docs/screenshot.png)
 
